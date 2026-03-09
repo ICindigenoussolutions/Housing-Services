@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Housing & Infrastructure Services | IC Indigenous Solutions Inc.</title>
+  <meta name="description" content="ICISI supports First Nations in building sustainable housing systems, securing funding, improving governance, and delivering infrastructure projects that work for their communities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #1a3a2a;
+      --cedar:    #2d5a3d;
+      --sage:     #4e7c5f;
+      --earth:    #8b6914;
+      --gold:     #c9921a;
+      --amber:    #e8b04a;
+      --cream:    #faf7f0;
+      --sand:     #f0ebe0;
+      --bark:     #3d2b1a;
+      --ink:      #1a1a1a;
+      --mist:     #e8efe9;
+      --white:    #ffffff;
+      --shadow:   0 4px 24px rgba(26,58,42,.12);
+      --shadow-lg:0 12px 48px rgba(26,58,42,.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,58,42,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,146,26,.25);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-brand {
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .03em;
+    }
+
+    .nav-brand span {
+      color: var(--amber);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.78);
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--amber) !important; color: var(--ink) !important; }
+
+    /* ── Hero ── */
+    #hero {
+      background:
+        linear-gradient(160deg, rgba(26,58,42,.91) 0%, rgba(26,58,42,.78) 60%, rgba(45,90,61,.65) 100%),
+        url('https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?w=1600&q=80') center/cover no-repeat;
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--white));
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,146,26,.18);
+      border: 1px solid rgba(232,176,74,.45);
+      color: var(--amber);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      color: var(--white);
+      max-width: 820px;
+      margin-bottom: 1.25rem;
+      font-weight: 900;
+    }
+
+    #hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: rgba(255,255,255,.88);
+      max-width: 660px;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .hero-intro {
+      font-size: .97rem;
+      color: rgba(255,255,255,.72);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: .8rem 1.9rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: .93rem;
+      letter-spacing: .02em;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--amber); color: var(--ink); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.45);
+      color: rgba(255,255,255,.88);
+      padding: .8rem 1.9rem;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: .93rem;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ── Stat bar ── */
+    .stat-bar {
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      flex-wrap: wrap;
+      padding: 2.5rem clamp(1.5rem, 6vw, 5rem);
+      background: var(--forest);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      font-weight: 500;
+      letter-spacing: .04em;
+      margin-top: .35rem;
+    }
+
+    /* ── Section Wrapper ── */
+    section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem); }
+
+    .section-label {
+      display: inline-block;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--earth);
+      border-left: 3px solid var(--gold);
+      padding-left: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: .75rem;
+      max-width: 760px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--cedar);
+    }
+
+    .section-intro {
+      font-size: 1.02rem;
+      color: #444;
+      max-width: 700px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Reality Section ── */
+    #reality { background: var(--forest); }
+
+    #reality .section-label { color: var(--amber); border-color: var(--amber); }
+    #reality .section-title { color: var(--white); }
+    #reality .section-title em { color: var(--amber); }
+    #reality .section-intro { color: rgba(255,255,255,.72); }
+
+    .reality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .reality-item {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      transition: background .2s;
+    }
+    .reality-item:hover { background: rgba(255,255,255,.09); }
+
+    .reality-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    .reality-text strong {
+      display: block;
+      color: var(--white);
+      font-size: .94rem;
+      font-weight: 600;
+      margin-bottom: .3rem;
+    }
+
+    .reality-text p {
+      color: rgba(255,255,255,.6);
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+
+    /* ── Services Grid ── */
+    #services { background: var(--cream); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid #e5e0d5;
+      border-top: 3px solid var(--cedar);
+      border-radius: 6px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: .6rem;
+    }
+
+    .card-desc {
+      font-size: .87rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .card-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      margin-top: auto;
+    }
+
+    .card-list li {
+      font-size: .82rem;
+      color: #444;
+      padding: .3rem 0;
+      border-top: 1px solid #f0ebe0;
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+
+    .card-list li::before {
+      content: '→';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-note {
+      font-size: .8rem;
+      font-style: italic;
+      color: var(--sage);
+      margin-top: 1rem;
+      padding-top: .75rem;
+      border-top: 1px dashed #c8dbc0;
+    }
+
+    /* ── Infrastructure Section ── */
+    #infrastructure { background: var(--mist); }
+
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .infra-item {
+      background: var(--white);
+      border: 1px solid #d8e8dc;
+      border-radius: 6px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(26,58,42,.06);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .infra-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .infra-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: .75rem;
+    }
+
+    .infra-title {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    /* ── Why ICISI ── */
+    #why { background: var(--sand); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid #e0ddd5;
+      border-radius: 6px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+    .why-icon {
+      font-size: 1.9rem;
+      margin-bottom: .75rem;
+      display: block;
+    }
+
+    .why-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: .4rem;
+    }
+
+    .why-body {
+      font-size: .85rem;
+      color: #555;
+      line-height: 1.65;
+    }
+
+    /* ── CTA ── */
+    #contact {
+      background: var(--forest);
+      text-align: center;
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+    }
+
+    #contact .section-label { color: var(--amber); border-color: var(--amber); }
+
+    #contact h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #contact h2 em { color: var(--amber); }
+
+    #contact p {
+      color: rgba(255,255,255,.72);
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      padding: 1.4rem 1.75rem;
+      min-width: 220px;
+    }
+
+    .contact-card-role {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: .3rem;
+    }
+
+    .contact-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .contact-card a {
+      font-size: .82rem;
+      color: rgba(255,255,255,.65);
+      transition: color .2s;
+    }
+    .contact-card a:hover { color: var(--amber); }
+
+    .contact-general {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+    }
+
+    .contact-general a { color: var(--amber); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--bark);
+      padding: 3rem clamp(1.5rem, 6vw, 5rem);
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .footer-brand span { color: var(--amber); }
+
+    .footer-desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.5);
+      max-width: 320px;
+      line-height: 1.65;
+      margin-top: .5rem;
+    }
+
+    .footer-col h4 {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      margin-bottom: .85rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .4rem; }
+    .footer-col ul a {
+      font-size: .83rem;
+      color: rgba(255,255,255,.55);
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--amber); }
+
+    .footer-bottom {
+      background: rgba(0,0,0,.25);
+      padding: 1rem clamp(1.5rem, 6vw, 5rem);
+      font-size: .76rem;
+      color: rgba(255,255,255,.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border: none;
+      margin: 1.25rem 0 2rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stat-bar { gap: 1.5rem; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge    { animation: fadeUp .5s ease both; }
+    #hero h1       { animation: fadeUp .55s .1s ease both; }
+    .hero-sub      { animation: fadeUp .55s .2s ease both; }
+    .hero-intro    { animation: fadeUp .55s .3s ease both; }
+    .hero-actions  { animation: fadeUp .55s .4s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand">IC <span>Indigenous</span> Solutions Inc.</div>
+  <ul class="nav-links">
+    <li><a href="#reality">The Challenge</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#why">Why ICISI</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-badge">ICISI · Housing &amp; Infrastructure Services</div>
+  <h1>Housing &amp; Infrastructure<br/>Services for <em>First Nations</em></h1>
+  <p class="hero-sub">Supporting Nations in building sustainable housing systems, securing funding, improving governance, and delivering infrastructure projects that work for their communities.</p>
+  <p class="hero-intro">Many First Nations face housing shortages, overcrowding, aging homes, and complex federal reporting requirements. ICISI helps communities strengthen their housing systems so they can access funding, manage assets effectively, and deliver safe homes for their members — now and for generations ahead.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Start the Conversation</a>
+    <a href="#services" class="btn-outline">Explore Our Services</a>
+  </div>
+</section>
+
+<!-- ══ STAT BAR ══ -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <span class="stat-num">$6B+</span>
+    <span class="stat-label">Ministerial Funding Arrangements Managed</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">30+</span>
+    <span class="stat-label">Years First Nations Governance Experience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">7+</span>
+    <span class="stat-label">Provinces &amp; Territories Served</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Success Rate on Contracted Obligations</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">Indigenous<br/>Led</span>
+    <span class="stat-label">Controlled &amp; Operated</span>
+  </div>
+</div>
+
+<!-- ══ REALITY ══ -->
+<section id="reality">
+  <div class="section-label">The Housing Reality</div>
+  <h2 class="section-title">Many Nations are Managing <em>Complex Pressures</em></h2>
+  <hr class="divider" style="background:var(--amber);" />
+  <p class="section-intro">First Nations housing challenges are real, multi-layered, and long-standing. They reflect decades of underfunding and systemic barriers — not a lack of will or capability. ICISI works alongside communities to address these realities with the right expertise and tools.</p>
+  <div class="reality-grid">
+
+    <div class="reality-item">
+      <span class="reality-icon">🏠</span>
+      <div class="reality-text">
+        <strong>Housing Shortages &amp; Overcrowding</strong>
+        <p>Demand consistently outpaces available units, placing strain on families and existing infrastructure.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">🔨</span>
+      <div class="reality-text">
+        <strong>Homes Requiring Major Repairs</strong>
+        <p>A significant portion of on-reserve housing stock requires urgent structural, mechanical, or envelope repairs.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">💨</span>
+      <div class="reality-text">
+        <strong>Mould &amp; Ventilation Issues</strong>
+        <p>Inadequate moisture management and aging systems create persistent health and habitability concerns.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">📋</span>
+      <div class="reality-text">
+        <strong>Complex Federal Reporting Requirements</strong>
+        <p>Overlapping ISC, CMHC, and RRAP compliance obligations consume limited staff capacity.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">🏛️</span>
+      <div class="reality-text">
+        <strong>Gaps in Housing Governance Structures</strong>
+        <p>Without formal policies, tenancy agreements, and appeals processes, programs are difficult to manage fairly.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">📊</span>
+      <div class="reality-text">
+        <strong>Limited Long-Term Capital Planning</strong>
+        <p>Reactive rather than proactive approaches lead to emergency spending and missed funding opportunities.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">🏔️</span>
+      <div class="reality-text">
+        <strong>High Construction Costs in Remote Communities</strong>
+        <p>Logistics, climate, and limited supplier access significantly increase per-unit construction costs.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">👷</span>
+      <div class="reality-text">
+        <strong>Shortage of Skilled Trades &amp; PM Capacity</strong>
+        <p>Project management and trades shortages make it difficult to execute builds and renovations effectively.</p>
+      </div>
+    </div>
+
+    <div class="reality-item">
+      <span class="reality-icon">🗂️</span>
+      <div class="reality-text">
+        <strong>Fragmented Reporting Across Programs</strong>
+        <p>Section 95, RRAP, CMHC, and ISC each require different data, formats, and timelines — often simultaneously.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="section-label">What We Deliver</div>
+  <h2 class="section-title">Eight Housing Service <em>Disciplines</em></h2>
+  <hr class="divider" />
+  <p class="section-intro">Each service area is built around concrete deliverables — tools, systems, and outputs your team can use. We work with Housing Managers, Band Administrators, and Chief and Council to build capacity that lasts.</p>
+
+  <div class="services-grid">
+
+    <!-- 1. Governance & Policy -->
+    <div class="service-card">
+      <span class="card-icon">🏛️</span>
+      <div class="card-title">Housing Governance &amp; Policy</div>
+      <p class="card-desc">Strong governance ensures fairness, transparency, and accountability across your housing program. ICISI helps communities put the structures in place so housing decisions are defensible and consistent.</p>
+      <ul class="card-list">
+        <li>Housing board development &amp; terms of reference</li>
+        <li>Housing policies and procedures manuals</li>
+        <li>Tenancy agreements and enforcement frameworks</li>
+        <li>Appeals processes and dispute resolution</li>
+        <li>Governance training for Chief &amp; Council and housing committees</li>
+      </ul>
+      <p class="card-note">Good governance is the foundation that everything else is built on.</p>
+    </div>
+
+    <!-- 2. Reporting & Compliance -->
+    <div class="service-card">
+      <span class="card-icon">📋</span>
+      <div class="card-title">Housing Reporting &amp; Compliance</div>
+      <p class="card-desc">Many communities find federal reporting burdensome and confusing. ICISI helps streamline compliance so your team can focus on delivering homes — not wrestling with paperwork.</p>
+      <ul class="card-list">
+        <li>Section 95 reporting and reconciliation</li>
+        <li>RRAP program administration</li>
+        <li>CMHC and ISC compliance support</li>
+        <li>Housing program audits and risk assessments</li>
+        <li>Housing data management systems</li>
+      </ul>
+      <p class="card-note">Accurate, timely reporting protects funding and builds funder confidence.</p>
+    </div>
+
+    <!-- 3. Asset Management -->
+    <div class="service-card">
+      <span class="card-icon">🔧</span>
+      <div class="card-title">Housing Asset Management</div>
+      <p class="card-desc">Communities need long-term planning to protect their housing investments and avoid crisis-driven spending. ICISI builds the asset management frameworks that extend the life of your housing stock.</p>
+      <ul class="card-list">
+        <li>Asset management planning and policy</li>
+        <li>Lifecycle costing for housing units</li>
+        <li>Preventative maintenance programs</li>
+        <li>Capital replacement forecasting</li>
+        <li>Housing inventory and condition assessments</li>
+      </ul>
+      <p class="card-note">Preventative maintenance costs far less than emergency repair.</p>
+    </div>
+
+    <!-- 4. Housing Strategy -->
+    <div class="service-card">
+      <span class="card-icon">🗺️</span>
+      <div class="card-title">Housing Strategy Development</div>
+      <p class="card-desc">Without a clear strategy, housing programs react rather than plan. ICISI works with communities to build evidence-based strategies that align with population realities and community vision.</p>
+      <ul class="card-list">
+        <li>5-year housing strategies</li>
+        <li>Capital planning frameworks</li>
+        <li>Housing demand projections</li>
+        <li>Population growth analysis</li>
+        <li>Community housing surveys and engagement</li>
+      </ul>
+      <p class="card-note">A strong strategy makes funding applications more competitive.</p>
+    </div>
+
+    <!-- 5. Funding & Financing -->
+    <div class="service-card">
+      <span class="card-icon">💰</span>
+      <div class="card-title">Funding &amp; Financing Support</div>
+      <p class="card-desc">Navigating CMHC, ISC, and federal infrastructure programs requires specific expertise. ICISI helps communities identify, apply for, and stack funding sources to maximize capital available for housing.</p>
+      <ul class="card-list">
+        <li>Funding stack development and eligibility mapping</li>
+        <li>CMHC program applications</li>
+        <li>ISC funding applications and proposals</li>
+        <li>Ministerial Loan Guarantee (MLG) support</li>
+        <li>Infrastructure program applications</li>
+      </ul>
+      <p class="card-note">Most projects require multiple funding sources — we navigate that complexity for you.</p>
+    </div>
+
+    <!-- 6. Project Delivery -->
+    <div class="service-card">
+      <span class="card-icon">🏗️</span>
+      <div class="card-title">Housing Project Delivery</div>
+      <p class="card-desc">Many communities have secured funding but lack the internal capacity to manage complex construction projects. ICISI provides hands-on project management to ensure homes are delivered on time, on budget, and to standard.</p>
+      <ul class="card-list">
+        <li>Full project management services</li>
+        <li>Construction oversight and site monitoring</li>
+        <li>Procurement support and tender processes</li>
+        <li>Contractor management and relations</li>
+        <li>Quality assurance and inspections</li>
+      </ul>
+      <p class="card-note">Execution is where projects succeed or fail — we manage that risk.</p>
+    </div>
+
+    <!-- 7. Technology & Data -->
+    <div class="service-card">
+      <span class="card-icon">💻</span>
+      <div class="card-title">Housing Technology &amp; Data Systems</div>
+      <p class="card-desc">Better data leads to better housing decisions. ICISI helps communities implement the digital tools they need to manage housing efficiently, report accurately, and plan with confidence.</p>
+      <ul class="card-list">
+        <li>Housing databases and registry systems</li>
+        <li>Maintenance tracking and work order systems</li>
+        <li>Asset tracking dashboards</li>
+        <li>Digital housing registries</li>
+        <li>Automated reporting tools</li>
+      </ul>
+      <p class="card-note">Modern systems reduce administrative burden and improve accountability.</p>
+    </div>
+
+    <!-- 8. Member Support -->
+    <div class="service-card">
+      <span class="card-icon">🤝</span>
+      <div class="card-title">Member &amp; Resident Support</div>
+      <p class="card-desc">Successful housing programs require strong member engagement and community buy-in. ICISI helps communities build the education, communication, and support systems that make housing programs work on the ground.</p>
+      <ul class="card-list">
+        <li>Homeownership education programs</li>
+        <li>Maintenance training for residents</li>
+        <li>Community housing engagement sessions</li>
+        <li>Rent arrears frameworks and protocols</li>
+        <li>Communication materials and translations</li>
+      </ul>
+      <p class="card-note">Engaged residents lead to better-maintained homes and stronger communities.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ INFRASTRUCTURE ══ -->
+<section id="infrastructure">
+  <div class="section-label">Beyond Housing</div>
+  <h2 class="section-title">Broader <em>Infrastructure Services</em></h2>
+  <hr class="divider" />
+  <p class="section-intro">Housing does not exist in isolation. ICISI also supports First Nations with the broader infrastructure planning and project management required to build healthy, functional, and connected communities. From water to roads to energy — we support Nations across the full infrastructure spectrum.</p>
+
+  <div class="infra-grid">
+
+    <div class="infra-item">
+      <span class="infra-icon">💧</span>
+      <div class="infra-title">Water &amp; Wastewater Infrastructure</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">🛣️</span>
+      <div class="infra-title">Road &amp; Transportation Infrastructure</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">🏢</span>
+      <div class="infra-title">Community Facility Planning</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">⚡</span>
+      <div class="infra-title">Energy &amp; Utility Infrastructure</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">📡</span>
+      <div class="infra-title">Connectivity &amp; Broadband Planning</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">💰</span>
+      <div class="infra-title">Infrastructure Funding Strategies</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">📐</span>
+      <div class="infra-title">Capital Project Planning</div>
+    </div>
+
+    <div class="infra-item">
+      <span class="infra-icon">♻️</span>
+      <div class="infra-title">Sustainability &amp; Climate Resilience</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ WHY ICISI ══ -->
+<section id="why">
+  <div class="section-label">Why Nations Work With ICISI</div>
+  <h2 class="section-title">An Integrated Partner, <em>Not a Vendor</em></h2>
+  <hr class="divider" />
+  <p class="section-intro">ICISI is an Indigenous-led firm built specifically to serve First Nations governance. We don't apply generic consulting frameworks — we combine deep program knowledge, federal funding expertise, and real implementation experience to deliver outcomes that communities can build on.</p>
+
+  <div class="why-grid">
+
+    <div class="why-card">
+      <span class="why-icon">🦅</span>
+      <div class="why-title">Indigenous-Led &amp; Controlled</div>
+      <p class="why-body">ICISI is Indigenous-controlled and operated. Our team brings lived experience and deep respect for community self-determination into every engagement.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="why-icon">🏛️</span>
+      <div class="why-title">Governance-First Approach</div>
+      <p class="why-body">We understand First Nations governance structures — Chief and Council, band administration, housing committees. Our work is designed to strengthen, not bypass, community decision-making.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="why-icon">🧭</span>
+      <div class="why-title">Federal Program Navigation</div>
+      <p class="why-body">ISC, CMHC, RRAP, Section 95, MLGs — our team knows these programs inside and out. We help communities access funding they're entitled to.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="why-icon">🔗</span>
+      <div class="why-title">Integrated Expertise</div>
+      <p class="why-body">Governance, finance, infrastructure, project management, and data systems — we bring them together. Nations don't need to manage five different firms; we coordinate it all.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="why-icon">📈</span>
+      <div class="why-title">Capacity-Building Focus</div>
+      <p class="why-body">We don't create dependency. Every engagement transfers knowledge, tools, and systems to your team so the community leaves stronger and more capable than before we arrived.</p>
+    </div>
+
+    <div class="why-card">
+      <span class="why-icon">✅</span>
+      <div class="why-title">Proven Track Record</div>
+      <p class="why-body">More than $6 billion in ministerial funding arrangements managed. 100% success rate on contracted obligations. Delivery track record across 7 provinces and territories.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section id="contact">
+  <div class="section-label" style="margin: 0 auto 1rem; display:block; text-align:center; border-left:none; border-bottom: 3px solid var(--amber); padding: 0 0 .5rem;">Get In Touch</div>
+  <h2>If your Nation is ready to build a <em>stronger housing system</em> — we're ready to help.</h2>
+  <p>Whether you're looking to access new funding, strengthen governance, manage a capital project, or plan your community's housing future — ICISI can support you. Contact us to start the conversation. No sales pitch. Just a direct conversation about what your Nation needs.</p>
+
+  <div class="contact-cards">
+
+    <div class="contact-card">
+      <div class="contact-card-role">Lead Senior Housing Consultant</div>
+      <div class="contact-card-name">Nathan Hall</div>
+      <a href="mailto:Nathan@icindigenoussolutions.ca">Nathan@icindigenoussolutions.ca</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-card-role">Senior Consultant</div>
+      <div class="contact-card-name">Doug Mercer</div>
+      <a href="mailto:doug@icindigenoussolutions.ca">doug@icindigenoussolutions.ca</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-card-role">Founder &amp; Advisor</div>
+      <div class="contact-card-name">Jacques Marion</div>
+      <a href="mailto:jacques@icindigenoussolutions.ca">jacques@icindigenoussolutions.ca</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-card-role">Senior Consultant</div>
+      <div class="contact-card-name">Janine Marion</div>
+      <a href="mailto:janine@icindigenoussolutions.ca">janine@icindigenoussolutions.ca</a>
+    </div>
+
+  </div>
+
+  <p class="contact-general">✉ General Enquiries: <a href="mailto:info@icindigenoussolutions.ca">info@icindigenoussolutions.ca</a></p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <div class="footer-brand">IC <span>Indigenous</span> Solutions Inc.</div>
+    <p class="footer-desc">An Indigenous-controlled, Canada-wide consulting firm delivering housing, infrastructure, governance, and capacity-building solutions for First Nations. All consultants operate under the ICISI Management System — ensuring consistent, accountable delivery on every engagement.</p>
+  </div>
+
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#reality">The Challenge</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#infrastructure">Infrastructure</a></li>
+      <li><a href="#why">Why ICISI</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="mailto:doug@icindigenoussolutions.ca">doug@icindigenoussolutions.ca</a></li>
+      <li><a href="mailto:info@icindigenoussolutions.ca">info@icindigenoussolutions.ca</a></li>
+      <li><a href="https://icindigenoussolutions.ca">icindigenoussolutions.ca</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2026 IC Indigenous Solutions Inc. · icindigenoussolutions.ca · Confidential</span>
+  <span>Canada-Wide Service Delivery · Indigenous-Controlled &amp; Led</span>
+</div>
+
+</body>
+</html>
